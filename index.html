@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CadetQ — Training Management &amp; Intelligence</title>
 <meta name="description" content="CadetQ — training management and intelligence for ab initio pilots, from enrollment through to licence issue." />
-<meta name="theme-color" content="#E8701E" />
+<meta name="theme-color" content="#253A63" />
 <link rel="icon" href="assets/cadet-icon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,9 +19,9 @@
 /* Family design system tokens (see brief: Visual style & product family) */
 :root {
   --ink: #0B1217;
-  --navy: #1C3867;
-  --sky: #E8701E;
-  --sky-deep: #C4560E;
+  --navy: #1C3969;
+  --sky: #ED7E1D;
+  --sky-deep: #BB431B;
   --wash: #FFF4EB;
   --slate: #506783;
   --line: #F7E1CF;
@@ -35,10 +35,10 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { color-scheme: light; }
-body { margin: 0; background: #FFFBF7; color: var(--ink); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #F5F7FB; color: var(--ink); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 
-.wordmark { font-family: var(--f-mark); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.wordmark { font-family: var(--f-mark); font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--dusk); }
 .wordmark .q { color: var(--sky); }
 
 /* NAV */
@@ -60,8 +60,8 @@ a { color: inherit; text-decoration: none; }
 
 /* HERO */
 .hero { position: relative; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; background: url("assets/hero-background.png") center / cover no-repeat; filter: hue-rotate(178deg) saturate(1.15); opacity: .9; z-index: 0; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(248,251,255,0) 70%, #FFFBF7 100%); z-index: 1; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url("assets/hero-background.png") center / cover no-repeat; filter: saturate(.55) brightness(1.02); opacity: .9; z-index: 0; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(248,251,255,0) 70%, #F5F7FB 100%); z-index: 1; }
 .hero-inner { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; padding-inline: 24px; padding-block: 56px 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 80px; align-items: center; }
 .copy { display: grid; gap: 22px; min-width: 0; }
 
@@ -891,9 +891,9 @@ h1 .l { display: block; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .onb-card, .onb-viz > *, .onb-num, .onb-line i { transition: none !important; } }
 
 /* ===== Section 14: closing call to action (hero background, centred) ===== */
-.s14 { position: relative; overflow: hidden; background: #FFFBF7; }
-.s14::before { content: ""; position: absolute; inset: 0; background: url("assets/hero-background.png") center / cover no-repeat; filter: hue-rotate(178deg) saturate(1.15); opacity: .9; }
-.s14::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 14%); }
+.s14 { position: relative; overflow: hidden; background: #F5F7FB; }
+.s14::before { content: ""; position: absolute; inset: 0; background: url("assets/hero-background.png") center / cover no-repeat; filter: saturate(.55) brightness(1.02); opacity: .9; }
+.s14::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #F5F7FB 0%, rgba(245,247,251,0) 14%); }
 .s14-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding-inline: 24px; padding-block: 64px 128px; display: grid; justify-items: center; text-align: center; gap: 20px; }
 .s14 .flag-pill { justify-self: center; }
 .s14 .h2 { font-size: clamp(34px, 4vw, 54px); margin: 4px 0 0; }
@@ -948,10 +948,39 @@ h1 .l { display: block; white-space: nowrap; }
 .contact-menu b { display: block; font-weight: 500; font-size: 14.5px; }
 .contact-menu small { display: block; font-size: 13px; color: var(--slate); margin-top: 1px; }
 @media (max-width: 560px) { .nav { gap: 12px; } .nav .contact-btn { display: inline-flex; padding: 9px 12px; font-size: 14px; gap: 6px; } .contact-menu { min-width: 250px; } }
+
+/* Product palette: navy is the primary action colour, orange the accent */
+.btn-primary { background: var(--dusk); box-shadow: 0 8px 20px -8px rgba(37,58,99,.55); }
+.btn-primary:hover { background: #1C2E50; }
+
+/* Headlines: Dusk navy, matching the wordmark, with orange accents */
+:root { --dusk: #253A63; }
+h1, .h2, .h2-sent b { color: var(--dusk); }
+
+/* Navy for structure (icons, titles, selected states, tags); orange stays for emphasis */
+:root { --navy-wash: #EEF1F7; --navy-line: #D5DCE8; }
+.pain h3, .ask h3, .p5 h3, .s6-b h3, .board-top h3, .onb-card h3, .fto-h b, .s7-list b, .num { color: var(--dusk); }
+.q-ico, .side-ico, .p5-ico, .fto-h .ic, .ic.sk, .pain-ico, .foot-contact .ic, .contact-menu .ci:not(.wa) { color: var(--dusk); background: var(--navy-wash); }
+.pain-ico { box-shadow: inset 0 0 0 1px var(--navy-line); }
+.pain-link { color: var(--dusk); }
+.flag-pill { background: var(--navy-wash); border-color: var(--navy-line); color: var(--dusk); }
+.btn-pill.on, .cv-tab.on, .s4-step.on { color: var(--dusk); background: linear-gradient(180deg, #F5F7FB 0%, #E3E8F2 100%); border-color: #C9D3E4; border-bottom-color: #A9B7CE; }
+.btn-pill.on:hover, .cv-tab.on:hover, .s4-step.on:hover { color: var(--dusk); border-color: #B7C3D8; border-bottom-color: #97A7C2; }
+.s4-step.on b, .s6-phase i, .onb-step.on .onb-num { background: var(--dusk); color: #fff; }
+.onb-step.on .onb-num { border-color: var(--dusk); box-shadow: 0 0 0 6px var(--navy-wash); }
+.board-top .bt-tag, .p5-eta, .ov-bm em { color: var(--dusk); background: var(--navy-wash); border-color: var(--navy-line); }
+.foot h4 { color: var(--dusk); }
+.foot ul a:hover, .foot-bot a:hover, .foot-contact a:hover { color: var(--dusk); }
+
+/* One background for the whole page: the warm off-white body colour, no alternating bands */
+#challenges, #platform, #pipeline, #delays, #performance, #handovers, #leadership, #reports, #teams, #security, #start, .foot { background: transparent; }
 </style>
 </head>
 <body>
 
+
+
+<header class="hero">
 <nav class="nav" aria-label="Main">
   <a href="#" class="brand" aria-label="CadetQ home, powered by ThePilot Technologies"><span class="wordmark">Cadet<span class="q">Q</span></span><span class="by">Powered by <b>ThePilot Technologies</b></span></a>
   <ul>
@@ -971,11 +1000,9 @@ h1 .l { display: block; white-space: nowrap; }
     </div>
   </div>
 </nav>
-
-<header class="hero">
   <div class="hero-inner">
     <div class="copy">
-      <span class="chip"><img src="assets/cadet-icon.svg" width="14" height="14" alt="" /><span class="wordmark">Cadet<span class="q">Q</span></span></span>
+      <span class="chip"><span class="wordmark">Cadet<span class="q">Q</span></span></span>
       <p class="audience">Ab Initio Pilots</p>
       <h1><span class="l">Training Management</span> <span class="l">&amp; Intelligence System</span></h1>
       <p class="outcome">Know where every cadet stands, from enrollment to licence.</p>
