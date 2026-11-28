@@ -933,6 +933,21 @@ h1 .l { display: block; white-space: nowrap; }
 .brand .by { font-family: var(--f-body); font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--slate); white-space: nowrap; }
 .brand .by b { font-weight: 600; color: var(--navy); }
 .foot-brand .brand .by { font-size: 11.5px; }
+
+/* Header contact menu */
+.contact { position: relative; }
+.contact-btn { cursor: pointer; }
+.contact-btn svg { width: 16px; height: 16px; transition: transform .15s; }
+.contact-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.contact-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; min-width: 270px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -24px rgba(40,24,12,.35); display: grid; gap: 2px; }
+.contact-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.contact-menu a:hover, .contact-menu a:focus-visible { background: var(--wash); outline: none; }
+.contact-menu .ci { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--wash); color: var(--sky-deep); }
+.contact-menu .ci svg { width: 17px; height: 17px; }
+.contact-menu .ci.wa { background: #E7F8EE; color: #128C4B; }
+.contact-menu b { display: block; font-weight: 500; font-size: 14.5px; }
+.contact-menu small { display: block; font-size: 13px; color: var(--slate); margin-top: 1px; }
+@media (max-width: 560px) { .nav { gap: 12px; } .nav .contact-btn { display: inline-flex; padding: 9px 12px; font-size: 14px; gap: 6px; } .contact-menu { min-width: 250px; } }
 </style>
 </head>
 <body>
@@ -947,7 +962,14 @@ h1 .l { display: block; white-space: nowrap; }
     <li><a href="#security">Security</a></li>
   </ul>
   <span class="spacer"></span>
-  <a href="#briefing" class="btn btn-primary btn-sm">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
+  <div class="contact">
+    <button type="button" class="btn btn-secondary btn-sm contact-btn" aria-expanded="false" aria-controls="contact-menu">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="contact-menu" id="contact-menu" hidden>
+      <a href="mailto:info@thepilot.tech"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><b>Email</b><small>info@thepilot.tech</small></span></a>
+      <a href="tel:+919820734008"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Call</b><small>+91 98207 34008</small></span></a>
+      <a href="https://wa.me/919820734008?text=Hi%2C%20I%27d%20like%20to%20request%20a%20CadetQ%20briefing." target="_blank" rel="noopener"><span class="ci wa"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></span><span><b>WhatsApp</b><small>Chat with our team</small></span></a>
+    </div>
+  </div>
 </nav>
 
 <header class="hero">
@@ -959,7 +981,7 @@ h1 .l { display: block; white-space: nowrap; }
       <p class="outcome">Know where every cadet stands, from enrollment to licence.</p>
       <p class="sub">One record for every cadet across visas and medicals, ground school, DGCA exams, flight training and licence conversion.</p>
       <div class="ctas">
-        <a href="#briefing" class="btn btn-primary">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="https://wa.me/919820734008?text=Hi%2C%20I%27d%20like%20to%20request%20a%20CadetQ%20briefing." target="_blank" rel="noopener" class="btn btn-primary">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
         <a href="#platform" class="btn btn-secondary">See how it works</a>
       </div>
     </div>
@@ -1455,7 +1477,7 @@ h1 .l { display: block; white-space: nowrap; }
     <h2 class="h2" id="s14-title">Run your entire cadet programme <span class="accent">from one platform.</span></h2>
     <p class="s3-sub">In a short briefing, we map your phases, FTOs and reporting to CadetQ and show it with a programme set up like yours.</p>
     <div class="s14-cta">
-      <a href="#" class="btn btn-primary">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="https://wa.me/919820734008?text=Hi%2C%20I%27d%20like%20to%20request%20a%20CadetQ%20briefing." target="_blank" rel="noopener" class="btn btn-primary">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
       <span class="s14-mail">or write to us at <a href="mailto:info@thepilot.tech">info@thepilot.tech</a></span>
     </div>
   </div>
@@ -1475,7 +1497,7 @@ h1 .l { display: block; white-space: nowrap; }
       </div>
       <div><h4>Platform</h4><ul><li><a href="#platform">One clear view</a></li><li><a href="#pipeline">Pipeline &amp; benchmarks</a></li><li><a href="#delays">Delays &amp; manpower</a></li><li><a href="#performance">Cadet performance</a></li><li><a href="#handovers">Handovers &amp; documents</a></li></ul></div>
       <div><h4>For your teams</h4><ul><li><a href="#leadership">For leadership</a></li><li><a href="#reports">Reports</a></li><li><a href="#teams">Shared record</a></li><li><a href="#security">Trust &amp; access</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#start">Getting started</a></li><li><a href="#briefing">Request a briefing</a></li><li><a href="https://thepilot.tech" target="_blank" rel="noopener">ThePilot Technologies</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#start">Getting started</a></li><li><a href="https://wa.me/919820734008?text=Hi%2C%20I%27d%20like%20to%20request%20a%20CadetQ%20briefing." target="_blank" rel="noopener">Request a briefing</a></li><li><a href="https://thepilot.tech" target="_blank" rel="noopener">ThePilot Technologies</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li></ul></div>
     </div>
     <div class="foot-bot"><span>© 2026 ThePilot Technologies. All rights reserved.</span><nav aria-label="Legal"><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></nav></div>
   </div>
@@ -1926,6 +1948,15 @@ h1 .l { display: block; white-space: nowrap; }
     show(1); setTimeout(function () { show(2); }, 1300); setTimeout(function () { show(3); }, 2600);
   }, { threshold: 0.35 });
   io.observe(flow);
+})();
+
+// Header "Contact us" menu
+(function () {
+  var btn = document.querySelector('.contact-btn'), menu = document.getElementById('contact-menu'); if (!btn) return;
+  function set(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
 })();
 </script>
 </body>
