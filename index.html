@@ -81,7 +81,7 @@ h1 .l { display: block; white-space: nowrap; }
 .screen { position: relative; }
 /* Edge glow: a fixed soft highlight on the frame border (no motion) */
 .screen::before { content: ""; position: absolute; inset: -1px; border-radius: 19px; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from 200deg, rgba(245,140,60,0) 0deg, rgba(245,140,60,0) 220deg, rgba(245,140,60,.85) 290deg, rgba(255,255,255,.95) 320deg, rgba(245,140,60,0) 360deg);
+  background: conic-gradient(from 200deg, rgba(108,138,190,0) 0deg, rgba(108,138,190,0) 220deg, rgba(108,138,190,.85) 290deg, rgba(255,255,255,.95) 320deg, rgba(108,138,190,0) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 /* Soft halo behind the frame (static) */
 .screen::after { content: ""; position: absolute; inset: 8% 6%; z-index: -1; border-radius: 24px; background: rgba(232,112,30,.35); filter: blur(48px); opacity: .6; pointer-events: none; }
@@ -974,6 +974,21 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
 
 /* One background for the whole page: the warm off-white body colour, no alternating bands */
 #challenges, #platform, #pipeline, #delays, #performance, #handovers, #leadership, #reports, #teams, #security, #start, .foot { background: transparent; }
+
+/* Product screens: cool navy wash around them; orange is kept only for the spotlight outline */
+.teaser-frame { box-shadow: 0 40px 80px -36px rgba(37,58,99,.4), 0 0 0 1px var(--navy-line); }
+.teaser-frame::after { background: linear-gradient(180deg, rgba(238,241,247,0) 0%, #EEF1F7 92%); }
+.s4-hl { box-shadow: 0 0 0 9999px rgba(226,232,242,.55), 0 0 16px rgba(237,126,29,.35) inset; }
+.s4-hl.soft { box-shadow: 0 0 0 9999px rgba(226,232,242,.55); }
+.s4-prog { background: rgba(37,58,99,.12); }
+.screen::after { background: rgba(37,58,99,.28); }
+.screen { box-shadow: 0 50px 90px -30px rgba(28,56,103,.42), 0 18px 36px -18px rgba(28,56,103,.25), 0 0 0 1px var(--navy-line); }
+.cmp-before { background:
+  linear-gradient(rgba(37,58,99,.05) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(90deg, rgba(37,58,99,.05) 1px, transparent 1px) 0 0 / 40px 40px,
+  radial-gradient(70% 80% at 60% 50%, #F4F8FE 0%, #E9F1FC 100%); }
+.cmp-after { background: radial-gradient(60% 70% at 50% 55%, rgba(37,58,99,.14), rgba(37,58,99,0) 70%), linear-gradient(180deg, #F7FBFF, #E7F0FC); }
+.cv-hl { box-shadow: 0 0 0 9999px rgba(226,232,242,.6), 0 0 18px rgba(237,126,29,.35) inset; }
 </style>
 </head>
 <body>
