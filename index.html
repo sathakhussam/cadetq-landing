@@ -989,6 +989,10 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
   radial-gradient(70% 80% at 60% 50%, #F4F8FE 0%, #E9F1FC 100%); }
 .cmp-after { background: radial-gradient(60% 70% at 50% 55%, rgba(37,58,99,.14), rgba(37,58,99,0) 70%), linear-gradient(180deg, #F7FBFF, #E7F0FC); }
 .cv-hl { box-shadow: 0 0 0 9999px rgba(226,232,242,.6), 0 0 18px rgba(237,126,29,.35) inset; }
+
+/* Footer watermark in the logo colours: Dusk navy Cadet, orange Q, both faint */
+.foot-mark { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(37,58,99,.07); }
+.foot-mark .q { color: rgba(237,126,29,.14); }
 </style>
 </head>
 <body>
@@ -1543,7 +1547,7 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
     </div>
     <div class="foot-bot"><span>© 2026 ThePilot Technologies. All rights reserved.</span><nav aria-label="Legal"><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></nav></div>
   </div>
-  <div class="foot-mark" aria-hidden="true">CadetQ</div>
+  <div class="foot-mark" aria-hidden="true">Cadet<span class="q">Q</span></div>
 </footer>
 
 <script>
