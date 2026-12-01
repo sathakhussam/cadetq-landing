@@ -996,6 +996,13 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
 
 /* Footer flows straight out of the closing section: no divider line */
 .foot { border-top: 0; }
+/* film: "See how it works" plays the 5-minute CadetQ film */
+.btn .play { color: var(--sky); margin-right: 2px; }
+.film { width: min(1200px, 92vw); max-width: none; padding: 0; border: 0; border-radius: 16px; background: #0B1217; overflow: visible; box-shadow: 0 40px 120px rgba(11,18,23,.45); }
+.film::backdrop { background: rgba(11,18,23,.72); backdrop-filter: blur(4px); }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #0B1217; }
+.film-close { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.film-close:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -1031,7 +1038,7 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
       <p class="sub">One record for every cadet across visas and medicals, ground school, DGCA exams, flight training and licence conversion.</p>
       <div class="ctas">
         <a href="mailto:info@thepilot.tech?subject=CadetQ%20briefing%20request&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20request%20a%20CadetQ%20briefing.%0A%0AName%3A%0AOrganisation%3A%0ARole%3A%0APhone%3A%0A" class="btn btn-primary">Request a briefing <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="#platform" class="btn btn-secondary">See how it works</a>
+        <a href="#platform" class="btn btn-secondary" data-film><svg class="play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>See how it works</a>
       </div>
     </div>
     <div class="screen-wrap">
@@ -2006,6 +2013,22 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
   btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
   document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+})();
+</script>
+<dialog class="film" id="film" aria-label="CadetQ film: the old way vs CadetQ">
+  <button type="button" class="film-close" aria-label="Close video">×</button>
+  <video controls playsinline preload="none" poster="assets/film/cadetq-film-poster.jpg" src="assets/film/cadetq-film.mp4"></video>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('film'), vid = dlg.querySelector('video');
+  if (typeof dlg.showModal !== 'function') return; // old browsers keep the #platform link
+  document.querySelectorAll('[data-film]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); vid.play().catch(function () {}); });
+  });
+  dlg.querySelector('.film-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { vid.pause(); });
 })();
 </script>
 </body>
