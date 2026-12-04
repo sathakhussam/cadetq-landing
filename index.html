@@ -1003,7 +1003,30 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
 .film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #0B1217; }
 .film-close { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 .film-close:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+/* Analytics consent banner */
+.consent { position: fixed; left: 20px; bottom: 20px; z-index: 60; max-width: 400px; padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -24px rgba(12,24,40,.4); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.consent p { margin: 0 0 14px; }
+.consent p a { color: inherit; }
+.consent-actions { display: flex; gap: 10px; }
+.foot-bot nav button { font: inherit; color: var(--slate); background: none; border: 0; padding: 0; cursor: pointer; }
+.foot-bot nav button:hover { color: var(--sky-deep); }
+@media (max-width: 560px) { .consent { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
 </style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Same PostHog project as Training Intelligence. Nothing is sent until the
+// visitor chooses: accept = full tracking and replay, decline = anonymous
+// cookieless counts only (cookieless_mode 'on_reject').
+posthog.init('phc_zuswBiQ8hNy6CqTp545gUEVzMHnzayHLUqSuiGtPYNqz', {
+  api_host: 'https://us.i.posthog.com',
+  defaults: '2026-05-30',
+  person_profiles: 'identified_only',
+  cookieless_mode: 'on_reject',
+  capture_exceptions: true,
+  loaded: function (ph) { if (ph.get_explicit_consent_status() === 'pending') window.showConsent && window.showConsent(); }
+});
+</script>
 </head>
 <body>
 
@@ -1555,7 +1578,7 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
       <div><h4>For your teams</h4><ul><li><a href="#leadership">For leadership</a></li><li><a href="#reports">Reports</a></li><li><a href="#teams">Shared record</a></li><li><a href="#security">Trust &amp; access</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#start">Getting started</a></li><li><a href="mailto:info@thepilot.tech?subject=CadetQ%20briefing%20request&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20request%20a%20CadetQ%20briefing.%0A%0AName%3A%0AOrganisation%3A%0ARole%3A%0APhone%3A%0A">Request a briefing</a></li><li><a href="https://thepilot.tech" target="_blank" rel="noopener">ThePilot Technologies</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>© 2026 ThePilot Technologies. All rights reserved.</span><nav aria-label="Legal"><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></nav></div>
+    <div class="foot-bot"><span>© 2026 ThePilot Technologies. All rights reserved.</span><nav aria-label="Legal"><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><button type="button" data-cookie-settings>Cookie settings</button></nav></div>
   </div>
   <div class="foot-mark" aria-hidden="true">Cadet<span class="q">Q</span></div>
 </footer>
@@ -2029,6 +2052,30 @@ h1, .h2, .h2-sent b { color: var(--dusk); }
   dlg.querySelector('.film-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { vid.pause(); });
+})();
+</script>
+
+<div class="consent" id="consent" role="dialog" aria-label="Analytics consent" hidden>
+  <p>We use PostHog analytics, with cookies and session replay, to see how this site is used. If you decline, we only count visits anonymously, without cookies. <a href="privacy-policy.html#cookies">Privacy policy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-primary btn-sm" data-consent="accept">Accept</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-consent="decline">Decline</button>
+  </div>
+</div>
+
+<script>
+// Analytics consent banner (PostHog)
+(function () {
+  var box = document.getElementById('consent'); if (!box) return;
+  window.showConsent = function () { box.hidden = false; };
+  // PostHog may have loaded before this script ran.
+  if (posthog.__loaded && posthog.get_explicit_consent_status() === 'pending') window.showConsent();
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]'); if (!b) return;
+    if (b.getAttribute('data-consent') === 'accept') posthog.opt_in_capturing(); else posthog.opt_out_capturing();
+    box.hidden = true;
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (l) { l.addEventListener('click', window.showConsent); });
 })();
 </script>
 </body>
